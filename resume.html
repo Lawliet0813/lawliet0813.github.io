@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彥儒 · 履歷｜AI 賦能的軟體開發者</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1c20; --ink-soft:#44494f; --ink-faint:#7c828c;
+  --paper:#f6f4ef; --card:#ffffff; --line:#e2ded5;
+  --rail:#0b5d3b; --rail-soft:#e7f1ea;
+  --accent:#c0392b; --gold:#9a7209;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Noto Sans TC",system-ui,sans-serif;
+  background:var(--paper); color:var(--ink);
+  line-height:1.6; -webkit-font-smoothing:antialiased; font-size:14px;
+  padding:28px 16px;
+}
+.sheet{
+  max-width:820px; margin:0 auto; background:var(--card);
+  border:1px solid var(--line); border-radius:12px;
+  padding:44px 48px 40px;
+  box-shadow:0 20px 50px -30px rgba(20,22,26,.4);
+}
+
+/* fill-in banner (screen only) */
+.fillin{
+  background:#fff8e6; border:1px solid #f0e3bd; color:#8a6d1a;
+  padding:12px 16px; border-radius:10px; font-size:12.5px; line-height:1.6;
+  margin-bottom:26px;
+}
+.fillin b{color:#6f5610}
+
+/* header */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  border-bottom:2px solid var(--rail); padding-bottom:18px; margin-bottom:22px}
+.name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:38px;line-height:1;letter-spacing:.01em}
+.title{color:var(--rail);font-weight:700;font-size:15px;margin-top:10px;letter-spacing:.02em}
+.title .en{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-faint);font-weight:400;display:block;margin-top:3px;letter-spacing:.01em}
+.contact{font-size:12px;color:var(--ink-soft);text-align:right;line-height:1.9;white-space:nowrap}
+.contact a{color:var(--ink-soft);text-decoration:none}
+.contact .k{color:var(--ink-faint);font-family:"JetBrains Mono",monospace;font-size:10px;margin-right:6px}
+.ph{color:var(--accent);font-weight:600}
+
+/* sections */
+section{margin-bottom:20px}
+h2{font-family:"Noto Serif TC",serif;font-size:15px;font-weight:900;color:var(--rail);
+  letter-spacing:.02em; margin-bottom:11px; display:flex;align-items:center;gap:9px}
+h2::before{content:"";width:5px;height:16px;background:var(--rail);border-radius:2px;display:inline-block}
+h2 .en{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-faint);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+
+.summary{font-size:13.5px;color:var(--ink-soft);line-height:1.75}
+.summary b{color:var(--ink);font-weight:700}
+.summary .hl{background:var(--rail-soft);color:var(--rail);font-weight:700;padding:0 3px;border-radius:3px}
+
+/* stat row */
+.stats{display:flex;gap:0;margin:16px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stat{flex:1;padding:12px 14px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .n{font-family:"Noto Serif TC",serif;font-size:23px;font-weight:900;color:var(--rail);line-height:1}
+.stat .l{font-size:10.5px;color:var(--ink-faint);margin-top:5px;line-height:1.4}
+
+/* workflow grid — the key selling block */
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px}
+.flow .item{font-size:12.5px;color:var(--ink-soft);padding-left:16px;position:relative;line-height:1.55}
+.flow .item::before{content:"▸";position:absolute;left:0;top:1px;color:var(--rail);font-size:10px}
+.flow .item b{color:var(--ink);font-weight:700}
+
+/* projects */
+.proj{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.proj:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.proj .ptop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:3px}
+.proj h3{font-size:14px;font-weight:700}
+.proj h3 .sub{font-weight:400;color:var(--ink-faint);font-size:12px;margin-left:6px}
+.proj .st{font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st-live{background:var(--rail-soft);color:var(--rail)}
+.st-dev{background:#fdf3e2;color:var(--gold)}
+.st-priv{background:#fbeae7;color:var(--accent)}
+.proj p{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.proj p .t{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-faint)}
+
+/* tech stack */
+.tech-row{display:flex;gap:10px;margin-bottom:8px;font-size:12.5px}
+.tech-row:last-child{margin-bottom:0}
+.tech-k{flex:0 0 88px;color:var(--rail);font-weight:700;font-size:11.5px;padding-top:1px}
+.tech-v{color:var(--ink-soft);line-height:1.7}
+.tech-v code{font-family:"JetBrains Mono",monospace;font-size:11px;background:var(--paper);border:1px solid var(--line);
+  padding:1px 7px;border-radius:5px;color:var(--ink-soft);margin:0 2px 3px 0;display:inline-block}
+
+/* experience */
+.exp{margin-bottom:13px}
+.exp:last-child{margin-bottom:0}
+.exp .etop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.exp h3{font-size:13.5px;font-weight:700}
+.exp .when{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-faint);white-space:nowrap}
+.exp .role{font-size:12px;color:var(--rail);font-weight:600;margin:2px 0 4px}
+.exp p{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--ink-faint);line-height:1.6}
+
+@media(max-width:640px){
+  .sheet{padding:30px 22px}
+  .head{flex-direction:column;align-items:flex-start;gap:14px}
+  .contact{text-align:left}
+  .flow{grid-template-columns:1fr}
+  .name{font-size:31px}
+}
+
+/* ---- print: one clean page, no fill-in banner ---- */
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  body{background:#fff;padding:0;font-size:11.4px;line-height:1.5}
+  .sheet{border:none;border-radius:0;box-shadow:none;max-width:100%;padding:0}
+  .fillin{display:none}
+  section{margin-bottom:13px}
+  .head{margin-bottom:16px;padding-bottom:12px}
+  .name{font-size:30px}
+  .stats{margin:11px 0 2px}
+  .proj{margin-bottom:8px;padding-bottom:8px}
+  h2{margin-bottom:8px}
+  .foot{margin-top:16px}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="fillin">
+    <b>投遞前請補上這幾格</b>（我沒有這些資料，先留空給你填）：<b>中文全名</b>（目前只放「彥儒」）、<b>電話</b>、<b>居住地區</b>、<b>作品集網址</b>（部署後回填）。
+    看完想印成 PDF：瀏覽器按 <b>Cmd+P</b> → 目的地選「另存為 PDF」，版面已調成 A4 一頁。這段黃底提示列印時會自動隱藏。
+  </div>
+
+  <!-- HEADER -->
+  <div class="head">
+    <div>
+      <div class="name">彥儒</div>
+      <div class="title">AI 賦能的軟體開發者 · 公部門領域專家
+        <span class="en">AI-Augmented Software Developer · Domain Expert</span>
+      </div>
+    </div>
+    <div class="contact">
+      <div><span class="k">MAIL</span><a href="mailto:ym90039@gmail.com">ym90039@gmail.com</a></div>
+      <div><span class="k">CODE</span><a href="https://github.com/Lawliet0813">github.com/Lawliet0813</a></div>
+      <div><span class="k">WORK</span>作品集：<span class="ph">部署後回填</span></div>
+      <div><span class="k">CALL</span><span class="ph">電話待填</span>　<span class="k">LOC</span><span class="ph">居住地待填</span></div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <section>
+    <h2>核心定位 <span class="en">Profile</span></h2>
+    <p class="summary">
+      過去一年，我以 <b>Claude Code 等 AI 代理人</b>為主力開發工具，獨立完成 <b>40+ 個實際能運作的專案</b>，橫跨 iOS／macOS 原生 App、<b>React／Next.js 全端 Web</b>、Python／FastAPI 後端與本機 LLM 應用。我的工作方式正是貴司強調的核心——<span class="hl">規格驅動開發（SDD）</span>、<span class="hl">把問題拆對</span>再交派、以 oracle 對照與實機測試<span class="hl">把產出驗對</span>、並維護可追蹤可回溯的開發紀錄。
+      我的底子是 <b>11 年臺鐵現場與幕僚資歷 + 政大行政管理碩士（MEPA）</b>，帶來一般工程師少見的需求釐清、領域理解與跨部門溝通能力。
+      <b>誠實定位：</b>我非資訊本科，不以手寫程式碼見長；我的強項是「駕馭 AI 代理人，把需求變成可交付、可驗證的產品」——這也正是貴司對這個角色的定義。
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="n">40+</div><div class="l">一年內獨立完成的<br>可運作專案</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">技術領域<br>iOS／Web／後端／AI／資安</div></div>
+      <div class="stat"><div class="n">11 年</div><div class="l">公部門現場與<br>幕僚實務經驗</div></div>
+      <div class="stat"><div class="n">每日</div><div class="l">AI 代理人協作<br>開發與驗證</div></div>
+    </div>
+  </section>
+
+  <!-- AI WORKFLOW -->
+  <section>
+    <h2>AI 協作工作流 <span class="en">How I work with AI agents</span></h2>
+    <div class="flow">
+      <div class="item"><b>規格驅動開發（SDD）</b>：需求→設計→任務三件套（Specify／Plan／Tasks）先定案，再進實作，規格即 ground truth。</div>
+      <div class="item"><b>把問題拆對</b>：自建派工模板與判準；決策、不可逆、對外的事自己扛，機械活拆給 subagent。</div>
+      <div class="item"><b>把產出驗對</b>：oracle 對照、實機驗收、tsc／測試／build 的客觀輸出為準，不信「我記得改了」。</div>
+      <div class="item"><b>可追蹤可回溯</b>：專案記憶系統與 checkpoint，程式碼↔文件同步鐵律，交接不斷線。</div>
+      <div class="item"><b>前後端分離</b>：多個專案採前端（React／SwiftUI）＋後端 API（FastAPI／Cloudflare Worker）＋介面契約的架構。</div>
+      <div class="item"><b>工具鏈</b>：Claude Code（Opus）、自建 MCP server、多 LLM（Gemini／本機 MLX），依成本與準確度分工。</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <h2>精選代表作 <span class="en">Selected Projects</span></h2>
+
+    <div class="proj">
+      <div class="ptop"><h3>TRAin<span class="sub">臺鐵旅客查詢 App「搭對車，不踩雷」</span></h3><span class="st st-dev">開發中 · 可實機</span></div>
+      <p>iOS 原生 App，SwiftUI + 端側 Foundation Models AI + TDX 開放資料 + Cloudflare Worker 後端。票價引擎以<b>台鐵官方梯形票價表 36 筆為 oracle</b>建回歸測試，把「AI 不能亂編金額」變成可驗證的鐵律——這是「把產出驗對」的具體實例。<span class="t">Swift · SwiftUI · TDX API · Cloudflare Worker · 回歸測試</span></p>
+    </div>
+
+    <div class="proj">
+      <div class="ptop"><h3>purrtarot<span class="sub">商用貓咪塔羅（實體牌 + 跨平台 App）</span></h3><span class="st st-dev">商用開發中</span></div>
+      <p>跨平台 companion App（React）＋後端（帳號、訂閱／credits、AI 解讀代發、雲端同步），含完整威脅模型（金鑰外洩、帳單灌爆、訂閱偽造）與個資／金流合規設計。從產品定位、商業模式到前後端＋資安的一手把關。<span class="t">React · 後端 API · 訂閱金流 · 威脅模型</span></p>
+    </div>
+
+    <div class="proj">
+      <div class="ptop"><h3>OVEREND<span class="sub">臺灣學者文獻管理 + APA 引用工具</span></h3><span class="st st-live">已釋出 DMG 1.0.1</span></div>
+      <p>macOS／iPadOS 原生 App，Swift + Rust 核心（UniFFI 橋接）+ Word 引用外掛，把 APA 第 7 版的台灣學術慣例做對。已打包 DMG 正式發版——從規格到跨語言整合到交付上線的完整週期。<span class="t">Swift · Rust · Core ML · Word Add-in</span></p>
+    </div>
+
+    <div class="proj">
+      <div class="ptop"><h3>已上線 Web／服務</h3><span class="st st-live">真實使用者使用中</span></div>
+      <p><b>MEPA 課程檢核表</b>（純前端 + localStorage，政大同學使用中，GitHub Pages）、<b>長輩 3C／防詐 LINE Bot</b>（Python + Vercel Serverless + Supabase，運行中）、<b>解答之書</b>（Vite + React 18 + TypeScript，SDD 三件套 + MVP 十任務全過）。全端到部署一條龍。<span class="t">React · TypeScript · Python · Vercel · Supabase</span></p>
+    </div>
+
+    <div class="proj">
+      <div class="ptop"><h3>ATP 行車紀錄分析工具<span class="sub">臺鐵內部維運工具</span></h3><span class="st st-priv">內部 · 不公開原始碼</span></div>
+      <p>為臺鐵 ATP 列車自動防護系統的行車紀錄二進位資料，打造自動解析與統計工具，把原本耗時的人工判讀轉為自動化，用於行車考核與故障統計。<b>領域知識 × 工程</b>的代表——這是一般工程師拿不到的現場資料與 domain。<span class="t">Python · 二進位解析 · 流程自動化</span>（含敏感資料與原廠智財，僅呈現成果）</p>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section>
+    <h2>技術涉獵 <span class="en">Technologies</span>　<span style="font-size:10px;color:var(--ink-faint);font-weight:400;font-family:'Noto Sans TC'">均為透過 AI 協作實作於真實專案</span></h2>
+    <div class="tech-row"><div class="tech-k">前端</div><div class="tech-v"><code>React</code><code>Next.js</code><code>Vite</code><code>TypeScript</code><code>SwiftUI</code><code>Astro</code><code>HTML/CSS/JS</code></div></div>
+    <div class="tech-row"><div class="tech-k">後端／API</div><div class="tech-v"><code>Python</code><code>FastAPI</code><code>Cloudflare Workers</code><code>Supabase</code><code>REST / 介面契約</code><code>SQLite</code></div></div>
+    <div class="tech-row"><div class="tech-k">原生 App</div><div class="tech-v"><code>Swift</code><code>SwiftUI</code><code>Flutter</code><code>Core ML</code><code>Rust (UniFFI)</code></div></div>
+    <div class="tech-row"><div class="tech-k">AI／LLM</div><div class="tech-v"><code>Anthropic API</code><code>MCP server</code><code>本機 LLM (MLX/Ollama)</code><code>Apple Foundation Models</code><code>RAG</code></div></div>
+    <div class="tech-row"><div class="tech-k">部署／工具</div><div class="tech-v"><code>Git</code><code>Vercel</code><code>Railway</code><code>GitHub Pages</code><code>Cloudflare Pages</code><code>Claude Code</code></div></div>
+    <div class="tech-row"><div class="tech-k">方法</div><div class="tech-v"><code>規格驅動開發 SDD</code><code>回歸／oracle 測試</code><code>威脅模型</code><code>前後端分離</code></div></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <h2>學歷與經歷 <span class="en">Education &amp; Experience</span></h2>
+    <div class="exp">
+      <div class="etop"><h3>國立政治大學　行政管理碩士學程（MEPA）</h3><span class="when">在學</span></div>
+      <div class="role">碩士研究生</div>
+      <p>碩士論文方向：組織因素如何影響政府機關導入生成式 AI 的深度（政策執行 × 制度理論的比較案例研究）。研究本身即以每日 AI 實作經驗為底。</p>
+    </div>
+    <div class="exp">
+      <div class="etop"><h3>臺灣鐵路（局／公司）</h3><span class="when">2014.11 – 2025.07</span></div>
+      <div class="role">司機員 → 機車長 → 工務員 → 助理工程師（兼教育訓練講師、行政幕僚）</div>
+      <p>第一線列車駕駛與行車安全實務；擔任教育訓練講師（運轉規章、ATP 系統），將現場知識轉為教材；行政幕僚工作涵蓋人事、設備與跨單位協調。11 年公部門經驗＝深厚的領域知識、需求釐清力與對公務體系文化的理解。</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    本履歷專為多奇數位「具備 AI 賦能的軟體開發工程師」職缺調整。所有專案描述均來自本人實際開發、可查證的成果，未加入未經驗證的數字。完整作品集（40+ 專案，含完成度標註）另附網址。
+  </div>
+
+</div>
+</body>
+</html>

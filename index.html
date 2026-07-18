@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彥儒 · 作品集｜臺鐵現場 × AI 軟體開發</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1c20; --ink-soft:#4a4f57; --ink-faint:#7c828c;
+  --paper:#f7f5f0; --card:#ffffff; --line:#e4e0d8;
+  --rail:#0b5d3b; --rail-soft:#e7f1ea;
+  --accent:#c0392b; --accent-soft:#fbeae7;
+  --gold:#b8860b;
+  --r:16px; --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans TC",system-ui,sans-serif;
+  background:var(--paper); color:var(--ink);
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header.hero{
+  padding:84px 0 56px; border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(11,93,59,.06), transparent 60%),
+    radial-gradient(100% 100% at 0% 0%, rgba(192,57,43,.05), transparent 55%);
+}
+.eyebrow{
+  font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.12em;
+  color:var(--rail); text-transform:uppercase; margin-bottom:18px; font-weight:600;
+}
+h1.name{
+  font-family:"Noto Serif TC",serif; font-weight:900;
+  font-size:clamp(38px,6vw,66px); line-height:1.1; letter-spacing:-.01em;
+}
+h1.name small{display:block;font-size:.34em;font-weight:500;color:var(--ink-soft);letter-spacing:.04em;margin-top:14px;font-family:"Noto Sans TC",sans-serif}
+.lede{
+  margin-top:26px; max-width:680px; font-size:18px; color:var(--ink-soft);
+}
+.lede b{color:var(--ink);font-weight:700}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{
+  font-size:13px; padding:7px 14px; border-radius:999px;
+  background:var(--card); border:1px solid var(--line); color:var(--ink-soft);
+}
+.chip.rail{background:var(--rail-soft);border-color:transparent;color:var(--rail);font-weight:600}
+
+/* ---------- stats ---------- */
+.stats{display:flex;flex-wrap:wrap;gap:36px;margin-top:40px}
+.stat .n{font-family:"Noto Serif TC",serif;font-size:34px;font-weight:900;color:var(--rail);line-height:1}
+.stat .l{font-size:13px;color:var(--ink-faint);margin-top:6px}
+
+/* ---------- section ---------- */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.sec-num{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--accent);font-weight:600}
+h2{font-family:"Noto Serif TC",serif;font-size:28px;font-weight:900;letter-spacing:-.01em}
+.sec-sub{color:var(--ink-faint);font-size:15px;margin-bottom:34px;max-width:620px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  padding:26px 26px 22px; display:flex;flex-direction:column;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 36px -18px rgba(20,22,26,.28);border-color:#d4cfc4}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.card .sub-en{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-faint);margin-top:3px;letter-spacing:.02em}
+.badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.b-live{background:var(--rail-soft);color:var(--rail)}
+.b-dev{background:#fdf3e2;color:var(--gold)}
+.b-proto{background:#eef0f3;color:var(--ink-faint)}
+.b-private{background:var(--accent-soft);color:var(--accent)}
+.card p.desc{font-size:14.5px;color:var(--ink-soft);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-faint);background:var(--paper);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.card a.link{margin-top:14px;font-size:13px;color:var(--rail);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.card a.link:hover{text-decoration:underline}
+.note{margin-top:14px;font-size:12px;color:var(--accent);background:var(--accent-soft);padding:8px 11px;border-radius:8px;line-height:1.5}
+
+/* ---------- more / footer ---------- */
+.more-list{columns:2;column-gap:36px;font-size:14px;color:var(--ink-soft)}
+.more-list li{margin-bottom:9px;break-inside:avoid;list-style:none;padding-left:18px;position:relative}
+.more-list li::before{content:"▸";position:absolute;left:0;color:var(--ink-faint);font-size:11px;top:3px}
+.more-list b{color:var(--ink);font-weight:600}
+footer{padding:56px 0 72px;color:var(--ink-faint);font-size:13.5px}
+footer .draft{background:#fff8e6;border:1px solid #f0e3bd;color:#8a6d1a;padding:14px 18px;border-radius:12px;margin-bottom:28px;font-size:13px;line-height:1.6}
+@media(max-width:640px){
+  header.hero{padding:60px 0 40px}
+  .more-list{columns:1}
+  section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio · 作品集</div>
+    <h1 class="name">彥儒
+      <small>公部門領域專家 × AI 賦能的軟體開發者</small>
+    </h1>
+    <p class="lede">
+      2014–2025 任職臺灣鐵路，歷任<b>司機員、機車長、工務員、助理工程師</b>，
+      兼任教育訓練講師與行政幕僚；現就讀<b>政治大學行政管理碩士學程（MEPA）</b>。
+      過去一年，我以 <b>Claude Code 等 AI 代理人</b>為主力工具，獨立完成 <b>40+ 個能實際運作的專案</b>——
+      橫跨<b>臺鐵數位工具</b>、<b>Apple 原生 App</b>、<b>React／Next.js 全端 Web</b>、<b>本機 AI 應用</b>與<b>個人資安工具</b>。
+      我的方法是規格驅動開發、把問題拆對、把產出驗對。
+    </p>
+    <div class="meta-row">
+      <span class="chip rail">AI 代理人協作開發</span>
+      <span class="chip">規格驅動開發 SDD</span>
+      <span class="chip">React / Next.js</span>
+      <span class="chip">Swift / SwiftUI</span>
+      <span class="chip">Python / FastAPI</span>
+      <span class="chip">本機 LLM · Apple Intelligence</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">40+</div><div class="l">一年內獨立完成的可運作專案</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">技術領域：鐵路 / Apple / AI / 資安 / Web</div></div>
+      <div class="stat"><div class="n">11 年</div><div class="l">公部門現場與幕僚實務經驗</div></div>
+    </div>
+    <div class="meta-row" style="margin-top:22px">
+      <a class="chip" style="text-decoration:none;color:var(--rail);font-weight:600;border-color:var(--rail)" href="resume.html">→ 一頁式履歷</a>
+    </div>
+  </div>
+</header>
+
+<!-- 0. AI 協作工作流 -->
+<section id="workflow" style="background:var(--rail);border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num" style="color:#8fd3b3">00</span><h2 style="color:#fff">我怎麼跟 AI 代理人一起開發</h2></div>
+    <p class="sec-sub" style="color:#cfe7db">不是「叫 AI 寫扣」，而是一套可交付、可驗證、可回溯的工程流程。這是我最核心的能力。</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:20px 22px">
+        <div style="color:#8fd3b3;font-weight:700;font-size:15px;margin-bottom:6px">規格驅動開發（SDD）</div>
+        <div style="color:#dcefe6;font-size:13.5px;line-height:1.65">需求→設計→任務三件套（Specify／Plan／Tasks）先定案再實作，規格即 ground truth，程式碼與文件保持同步。</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:20px 22px">
+        <div style="color:#8fd3b3;font-weight:700;font-size:15px;margin-bottom:6px">把問題拆對</div>
+        <div style="color:#dcefe6;font-size:13.5px;line-height:1.65">決策、不可逆、對外的事自己扛；機械活拆成清楚任務交派 subagent，帶目標、驗收條件與回報格式。</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:20px 22px">
+        <div style="color:#8fd3b3;font-weight:700;font-size:15px;margin-bottom:6px">把產出驗對</div>
+        <div style="color:#dcefe6;font-size:13.5px;line-height:1.65">oracle 對照、實機驗收、tsc／測試／build 的客觀輸出為準，不信「我記得改了」。誰做的誰不驗收。</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:20px 22px">
+        <div style="color:#8fd3b3;font-weight:700;font-size:15px;margin-bottom:6px">可追蹤可回溯</div>
+        <div style="color:#dcefe6;font-size:13.5px;line-height:1.65">專案記憶系統與 checkpoint、決策紀錄、程式碼↔文件同步鐵律，讓工作可交接、不斷線。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. 鐵路數位化 -->
+<section id="rail">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>鐵路數位化</h2></div>
+    <p class="sec-sub">用十年現場經驗解決真實的鐵路營運問題——這是一般工程師拿不到的領域知識。</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="top">
+          <div><h3>臺鐵小鋼彈 LINE Bot</h3><div class="sub-en">tr_gundum</div></div>
+          <span class="badge b-live">運作中</span>
+        </div>
+        <p class="desc">臺鐵員工專用 LINE Bot：即時 OD 時刻查詢、車次停靠與列車編組速查、機務／運務乘務查詢，並整合本地 Gemma 模型做自然語言 AI 問答、自動呼叫 TDX 開放資料工具。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">LINE Messaging API</span><span class="tag">TDX API</span><span class="tag">Gemma 3</span><span class="tag">Railway</span></div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div><h3>TRAin 旅客資訊 App</h3><div class="sub-en">TRAin</div></div>
+          <span class="badge b-dev">開發中</span>
+        </div>
+        <p class="desc">面向旅客的臺鐵列車資訊應用，涵蓋產品規格文件、後端服務與 Cloudflare Worker 邊緣運算，整合各車型（EMU3000／TEMU 等）與全站點資料。</p>
+        <div class="tags"><span class="tag">Cloudflare Worker</span><span class="tag">後端 API</span><span class="tag">產品規格</span><span class="tag">車型/站點資料</span></div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div><h3>ATP 行車紀錄分析工具</h3><div class="sub-en">內部工具 · 成果導向呈現</div></div>
+          <span class="badge b-private">內部 · 不公開</span>
+        </div>
+        <p class="desc">為臺鐵 ATP 列車自動防護系統的行車紀錄資料，打造的自動化分析工具。把原本耗時的人工判讀流程，轉為自動解析與統計，協助產出行車紀錄考核與故障統計分析。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">二進位資料解析</span><span class="tag">資料分析</span><span class="tag">流程自動化</span></div>
+        <div class="note">⚠️ 內部維運工具，含敏感資料與原廠智財，僅以成果與技術手法呈現，不公開程式碼、原始資料或營運參數。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 2. Apple 原生 App -->
+<section id="apple">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Apple 原生 App</h2></div>
+    <p class="sec-sub">原生 Swift／SwiftUI，結合 Apple Intelligence 與本機 Foundation Models——隱私優先、離線可用。</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="top">
+          <div><h3>OVEREND</h3><div class="sub-en">學術文獻管理 + Word 引用外掛</div></div>
+          <span class="badge b-dev">已釋出 .dmg · v2 開發中</span>
+        </div>
+        <p class="desc">為台灣學者打造的跨平台文獻引用工具，核心是把 APA 第 7 版的台灣學術慣例做對。原生 macOS／iPadOS，全繁體中文介面，含 Core ML 模型訓練與 Rust 核心模組。</p>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">macOS / iPadOS</span><span class="tag">Core ML</span><span class="tag">Rust</span><span class="tag">Word Add-in</span></div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div><h3>FileSort</h3><div class="sub-en">智慧檔案整理</div></div>
+          <span class="badge b-dev">MIT · 可運作</span>
+        </div>
+        <p class="desc">原生 macOS 檔案整理工具：掃描資料夾、以 Apple Intelligence 做結構化分類（AI 不可用時退回本機規則引擎），建議目標資料夾與命名、套用 Finder 標籤，並支援安全搬移與復原。</p>
+        <div class="tags"><span class="tag">SwiftUI</span><span class="tag">FoundationModels</span><span class="tag">Apple Intelligence</span><span class="tag">Security-Scoped Bookmarks</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3. AI 應用與工具 -->
+<section id="ai">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>AI 應用與工具</h2></div>
+    <p class="sec-sub">把大型語言模型放進真實情境——本機優先、成本與準確度平衡。</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="top">
+          <div><h3>起家厝 — 老闆養成日記</h3><div class="sub-en">company_sim</div></div>
+          <span class="badge b-dev">開發中</span>
+        </div>
+        <p class="desc">台灣風格的公司經營模擬器：從成立、雇員、衝營收、報稅、融資到 IPO，完整模擬中小企業財務生命週期。內建 TIFRS 簡化會計引擎（49 科目、雙分錄、三大財報），搭配本地 LLM 秘書即時顧問。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">會計引擎</span><span class="tag">本地 LLM</span></div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div><h3>SUMO AI 字幕修正系統</h3><div class="sub-en">sumo-ai-subtitles</div></div>
+          <span class="badge b-dev">MIT</span>
+        </div>
+        <p class="desc">日文相撲內容的 AI 字幕辨識與修正系統。混合 OCR + ASR 架構（faster-whisper + 相撲專用詞庫 + 後處理修正字典），理念是「本機完成 90–95%，只把真正有問題的部分交給雲端模型」。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">faster-whisper</span><span class="tag">OCR + ASR</span><span class="tag">本機優先</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. 個人資安 -->
+<section id="sec">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>個人資安工具</h2></div>
+    <p class="sec-sub">從「資安軟體怎麼運作」與「AI 在資安怎麼幫忙」出發的一系列學習型工具。</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="top">
+          <div><h3>freeguard</h3><div class="sub-en">AI 驅動的個人資安工具</div></div>
+          <span class="badge b-dev">開發中</span>
+        </div>
+        <p class="desc">macOS 個人資安工具，四個模組涵蓋裝置體檢、釣魚偵測、密碼健康與網路安全，並附一個 MCP server，讓 Claude 能直接呼叫四個引擎做 AI 判讀。</p>
+        <div class="tags"><span class="tag">Swift</span><span class="tag">macOS</span><span class="tag">MCP Server</span><span class="tag">資安掃描引擎</span></div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div><h3>pwncheck</h3><div class="sub-en">密碼外洩檢查</div></div>
+          <span class="badge b-live">GitHub 公開</span>
+        </div>
+        <p class="desc">個人密碼健康檢查工具。透過 Have I Been Pwned 的 k-anonymity API 檢查密碼是否外洩——明文全程不離開本機，只送出 SHA-1 雜湊前 5 碼。支援 1Password／Bitwarden／iCloud 鑰匙圈匯出檔批次掃描。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">k-anonymity</span><span class="tag">隱私優先</span></div>
+        <a class="link" href="https://github.com/Lawliet0813/pwncheck" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 5. Web / 公共服務 -->
+<section id="web">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Web 與公共服務</h2></div>
+    <p class="sec-sub">已上線、給真實使用者的小工具——把公共服務與在地需求數位化。</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="top">
+          <div><h3>MEPA 課程檢核表</h3><div class="sub-en">mepa-checklist</div></div>
+          <span class="badge b-live">已上線</span>
+        </div>
+        <p class="desc">政大社科院行政管理碩士學程的線上課程檢核工具：預載 114 學年度全部課程，即時計算各類別學分、自動驗證畢業規則。純前端、純 localStorage，資料只存在使用者瀏覽器，可一鍵列印 PDF。</p>
+        <div class="tags"><span class="tag">原生 JS</span><span class="tag">localStorage</span><span class="tag">GitHub Pages</span></div>
+        <a class="link" href="https://lawliet0813.github.io/nccu-mepa-checklist/" target="_blank" rel="noopener">線上版 →</a>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div><h3>長輩 3C 助理 LINE Bot</h3><div class="sub-en">linebot-elder-3c</div></div>
+          <span class="badge b-live">上線運行中</span>
+        </div>
+        <p class="desc">讓長輩在 LINE 用說話、傳截圖或文字問 3C 問題、查假訊息，Bot 以簡單易懂的國語回答，替代「孩子接問題」的角色。部署於 Vercel Serverless。</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Vercel</span><span class="tag">LINE Bot</span><span class="tag">Supabase</span></div>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div><h3>解答之書</h3><div class="sub-en">answer-book</div></div>
+          <span class="badge b-live">MVP 完成</span>
+        </div>
+        <p class="desc">經典「解答之書」的數位版：默想是非題 → 引導呼吸 → 翻頁 → 打字機顯示答案，核心賣點是儀式感。完整走 SDD 三件套（requirements／design／tasks），MVP 十個任務全數完成並經瀏覽器手動驗證。答案語料 30 條原創。</p>
+        <div class="tags"><span class="tag">React 18</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Framer Motion</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- more -->
+<section id="more">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">+</span><h2>其他專案</h2></div>
+    <p class="sec-sub">同期開發或規劃中的專案，視求職對象可再補上卡片。</p>
+    <ul class="more-list">
+      <li><b>Realappleintelligence</b>：本機 AI 助理原型（Foundation Models + SwiftUI agent 流程）</li>
+      <li><b>claude-pet</b>：macOS 桌面寵物 App（XcodeGen）</li>
+      <li><b>freescan</b>：iOS 3D 物件掃描（RealityKit Object Capture）</li>
+      <li><b>anti-scan</b>：防詐 iOS App（SwiftUI / SwiftData，含 POC 驗證）</li>
+      <li><b>phishcheck</b>：釣魚網址偵測（含 benchmark）</li>
+      <li><b>TRegSearch</b>：臺鐵運轉規章 RAG 查詢（Streamlit + FAISS + Claude）</li>
+      <li><b>rail-ops-tutor</b>：臺鐵運轉規章互動題庫網站（題庫 100% 本人原創撰寫）</li>
+      <li><b>Spaceguard</b>：防偷拍偵測 iOS App（含 ML 模型訓練與 POC 驗證）</li>
+      <li><b>open-design</b>：設計系統協作平台 monorepo（Next.js + Electron，含 CI/E2E）</li>
+      <li><b>railway_route_tutor</b>：鐵路路線教學網頁</li>
+      <li><b>GemmaShell</b>：自寫本機 MLX 推論 server（OpenAI 相容 API）</li>
+      <li><b>kc_ai_skills</b>：AI agent skills 集合（MIT，公開）</li>
+      <li><b>pickup</b>：跨裝置影片續播器（SwiftData + iCloud KV，規劃中）</li>
+      <li><b>anthropic-academy-tw</b>：Anthropic 繁中自學教材網頁</li>
+      <li><b>lian_chi_fa_yin（蓮池法音）</b>：Flutter 佛教音訊 App（骨架階段）</li>
+      <li><b>elder-academic-app</b>：長者學術 App 設計稿</li>
+      <li><b>health-ai-assistant</b>：個人健康資訊整合工具（需求階段）</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="draft">
+      <b>關於這份作品集</b>　收錄的是精選代表作；完整清單為 40+ 個專案，橫跨鐵路、Apple 原生、AI 應用、資安與 Web。所有描述均來自本人實際開發、可查證的成果，未加入未經查證的數字。臺鐵內部工具（ATP 分析）採成果導向呈現，因含敏感資料與原廠智財，不公開程式碼與營運參數。
+    </div>
+    彥儒 · 作品集　│　<a href="mailto:ym90039@gmail.com" style="color:var(--rail)">ym90039@gmail.com</a>　│　GitHub: <a href="https://github.com/Lawliet0813" style="color:var(--rail)">Lawliet0813</a>　│　<a href="resume.html" style="color:var(--rail)">一頁式履歷 →</a>
+  </div>
+</footer>
+
+</body>
+</html>
